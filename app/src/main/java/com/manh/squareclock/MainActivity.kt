@@ -117,10 +117,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         val tip = TextView(this).apply {
-            text = "
-Mẹo:
-• Chạm trực tiếp vào widget nếu chấm giây bị hệ điều hành tạm dừng.
-• Vào Thông tin ứng dụng -> Thông báo -> tắt kênh "Chạy kim giây Widget" để ẩn biểu tượng trên thanh trạng thái."
+  text = """
+                Mẹo:
+                • Chạm trực tiếp vào widget nếu chấm giây bị hệ điều hành tạm dừng.
+                • Vào Thông tin ứng dụng -> Thông báo -> tắt kênh 'Chạy kim giây Widget' để ẩn biểu tượng trên thanh trạng thái.
+            """.trimIndent()
             textSize = 13f
             setTextColor(Color.GRAY)
             setPadding(0, 32, 0, 0)
