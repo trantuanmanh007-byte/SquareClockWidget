@@ -27,7 +27,13 @@ class ClockTickService : Service() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
                 Intent.ACTION_SCREEN_OFF -> stopTicking()
-                Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> startTicking()
+                Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
+                    SquareClockWidgetProvider.refreshAlarmOnly(context)
+                    startTicking()
+                }
+                AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED -> {
+                    SquareClockWidgetProvider.refreshAlarmOnly(context)
+                }
             }
         }
     }
@@ -57,6 +63,7 @@ class ClockTickService : Service() {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(Intent.ACTION_USER_PRESENT)
+            addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED)
         }
         ContextCompat.registerReceiver(
             this,
@@ -69,6 +76,7 @@ class ClockTickService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_REFRESH_CONFIG) {
             rendererCache.clear()
+            SquareClockWidgetProvider.refreshAlarmOnly(this)
             updateSecondDotOnly()
         }
         if (powerManager.isInteractive) {
@@ -121,7 +129,6 @@ class ClockTickService : Service() {
             val partialViews = RemoteViews(packageName, R.layout.widget_square_clock).apply {
                 setImageViewBitmap(R.id.iv_second_orbit, renderer.renderTick(second))
             }
-            // Cập nhật riêng lớp chấm giây -> mượt, không nháy đồng hồ nền
             manager.partiallyUpdateAppWidget(id, partialViews)
         }
     }
