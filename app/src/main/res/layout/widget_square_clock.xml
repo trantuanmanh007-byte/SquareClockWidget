@@ -13,8 +13,9 @@
         android:gravity="center_vertical"
         android:padding="13dp">
 
-        <!-- Nửa trái: Khối chữ nhật đỏ san hô hiển thị Giờ / Phút -->
+        <!-- Nửa trái: Khối đỏ hiển thị Giờ / Phút (Chạm để mở Báo thức) -->
         <LinearLayout
+            android:id="@+id/box_digital_clock"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.45"
@@ -46,22 +47,56 @@
                 android:lineSpacingExtra="0dp" />
         </LinearLayout>
 
-        <!-- Nửa phải: Cụm đồng hồ kim tối giản -->
-        <FrameLayout
+        <!-- Nửa phải: Đồng hồ kim + Mốc báo thức kế tiếp -->
+        <LinearLayout
+            android:id="@+id/box_analog_clock"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.55"
+            android:orientation="vertical"
+            android:gravity="center"
             android:paddingStart="6dp">
 
             <AnalogClock
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:layout_gravity="center"
                 android:dial="@drawable/clock_center_ring"
                 android:hand_hour="@drawable/hand_hour_red_pill"
                 android:hand_minute="@drawable/hand_minute_black"
                 android:hand_second="@drawable/transparent_drawable" />
-        </FrameLayout>
+
+            <!-- Dòng hiển thị báo thức kế tiếp (tự ẩn khi không đặt báo thức) -->
+            <LinearLayout
+                android:id="@+id/layout_alarm_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="2dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:layout_marginEnd="3dp"
+                    android:src="@drawable/ic_notif_clock"
+                    android:tint="#FA3B5A"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/tv_next_alarm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#D91C1C1E"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Lớp phủ trên cùng: Chấm giây nhảy 1s/nấc bám sát 4 cạnh viền bo góc -->
